@@ -38,15 +38,23 @@ try {
     assert.equal(getVendor(model).color, '#E4002B')
     assert.equal(getModelColor(model), '#E4002B')
   }
+  const amazonModels = ['Amazon Ergo 1.0 (Thinking)', 'amazon/ergo-1.0']
+  for (const model of amazonModels) {
+    assert.equal(getVendor(model).id, 'amazon')
+    assert.equal(getVendor(model).name, 'Amazon')
+    assert.equal(getVendor(model).color, '#FF9900')
+    assert.equal(getModelColor(model), '#FF9900')
+  }
   assert.equal(getVendor('Unknown').id, 'other')
   assert.equal(getModelColor('Unknown'), MODEL_COLORS.default)
-  const groups = groupModelsByVendor([...models, ...raonModels, ...midmModels, 'GPT', 'Unknown'])
+  const groups = groupModelsByVendor([...models, ...raonModels, ...midmModels, ...amazonModels, 'GPT', 'Unknown'])
   assert.deepEqual(new Set(groups.typesafe), new Set(models))
   assert.deepEqual(new Set(groups.krafton), new Set(raonModels))
   assert.deepEqual(new Set(groups.kt), new Set(midmModels))
+  assert.deepEqual(new Set(groups.amazon), new Set(amazonModels))
   assert.deepEqual(groups.other, ['Unknown'])
   assert.equal(getSortedVendors(groups)[0].id, 'typesafe')
 } finally {
   await server.close()
 }
-console.log('model-colors: TypeSafe/KRAFTON/KT classification, colors, grouping, and existing vendors passed')
+console.log('model-colors: TypeSafe/KRAFTON/KT/Amazon classification, colors, grouping, and existing vendors passed')

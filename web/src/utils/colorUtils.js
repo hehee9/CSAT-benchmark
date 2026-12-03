@@ -29,6 +29,7 @@ export const MODEL_COLORS = {
   TypeSafe: '#F386A1',  // TypeSafe - 분홍색
   KRAFTON: '#F9423A',   // KRAFTON - 빨간색
   KT: '#E4002B',        // KT - 진한 빨간색
+  Amazon: '#FF9900',    // Amazon - 주황색
   default: '#6B7280'    // 기타 - 회색
 }
 
@@ -56,6 +57,7 @@ export const VENDORS = [
   { id: 'typesafe', name: 'TypeSafe', pattern: /jev|typesafe/i, color: MODEL_COLORS.TypeSafe },
   { id: 'krafton', name: 'KRAFTON', pattern: /raon/i, color: MODEL_COLORS.KRAFTON },
   { id: 'kt', name: 'KT', pattern: /mi:?dm/i, color: MODEL_COLORS.KT },
+  { id: 'amazon', name: 'Amazon', pattern: /amazon|ergo/i, color: MODEL_COLORS.Amazon },
   { id: 'other', name: '기타', pattern: null, color: MODEL_COLORS.default }
 ]
 
@@ -177,6 +179,9 @@ export function getModelColor(modelName) {
   }
   if (/mi:?dm/.test(name)) {
     return MODEL_COLORS.KT
+  }
+  if (name.includes('amazon') || name.includes('ergo')) {
+    return MODEL_COLORS.Amazon
   }
 
   return MODEL_COLORS.default

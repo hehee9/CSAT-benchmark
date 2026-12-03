@@ -200,6 +200,9 @@
   - Muse Spark 1.3 (minimal / high)
   - Muse Spark 1.2 (minimal / high)
 
+- **Amazon Ergo 시리즈**
+  - Amazon Ergo 1.0 (Thinking)
+
 - **Mistral 시리즈**
   - Mistral Small 4 (Thinking / Non-Thinking)
 
@@ -227,6 +230,7 @@
   - MiniMax M3 (Thinking / Non-Thinking)
 
 - **Z.ai GLM 시리즈**
+  - GLM-5.4 (high)
   - GLM-5.3 Flash (high)
   - GLM-5.2 (Thinking / Non-Thinking)
   - GLM-5.1 (Thinking / Non-Thinking)
@@ -254,6 +258,7 @@
   - Kanana-o 9.8B
 
 - **Upstage Solar 시리즈**
+  - Solar Mini 4.5 (max)
   - Solar Mini 4.5 Preview (max)
   - Solar Pro 4 (none / max)
   - Solar Mini 4 (none / max)
