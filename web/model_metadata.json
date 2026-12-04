@@ -1735,5 +1735,17 @@
     "accessTier": "not_applicable",
     "productLine": "Amazon Ergo",
     "supportsVision": false
+  },
+  "MiniMax M4 (high)": {
+    "releaseDate": "2026-12-03",
+    "productLine": "MiniMax M",
+    "knowledgeCutoff": null,
+    "accessTier": "paid",
+  },
+  "Qwen4 35B A3B (high)": {
+    "releaseDate": "2026-12-04",
+    "productLine": "Qwen 35B-A3B",
+    "knowledgeCutoff": null,
+    "quantization": "FP8"
   }
 }

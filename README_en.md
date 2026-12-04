@@ -223,6 +223,7 @@ The former Hard mode has been renamed Normal, and the former Normal mode has bee
   - Kimi K2.5 (Thinking / Non-Thinking)
 
 - **MiniMax series**
+  - MiniMax M4 (high)
   - MiniMax M3.1 Flash (high)
   - MiniMax M3 (Thinking / Non-Thinking)
 
@@ -235,6 +236,7 @@ The former Hard mode has been renamed Normal, and the former Normal mode has bee
 
 - **Alibaba Cloud Qwen series**
   - Qwen4 Max (high)
+  - Qwen4 35B A3B (high)
   - Qwen3.8 Max (xhigh)
   - Qwen3.8 27B (xhigh)
   - Qwen3.8 Flash (xhigh)
