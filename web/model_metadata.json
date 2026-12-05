@@ -1740,7 +1740,7 @@
     "releaseDate": "2026-12-03",
     "productLine": "MiniMax M",
     "knowledgeCutoff": null,
-    "accessTier": "paid",
+    "accessTier": "paid"
   },
   "Qwen4 35B A3B (high)": {
     "releaseDate": "2026-12-04",
