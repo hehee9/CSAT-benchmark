@@ -115,6 +115,7 @@ The former Hard mode has been renamed Normal, and the former Normal mode has bee
 ## Tested Models
 
 - **OpenAI GPT series**
+  - GPT-6.3 Astra (high)
   - GPT-6.2 Astra (high)
   - GPT-6.2 Sol (high)
   - GPT-6.1 Sol (high / low)

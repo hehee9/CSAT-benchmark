@@ -118,6 +118,7 @@
 ## 테스트 모델
 
 - **OpenAI GPT 시리즈**
+  - GPT-6.3 Astra (high)
   - GPT-6.2 Astra (high)
   - GPT-6.2 Sol (high)
   - GPT-6.1 Sol (high / low)

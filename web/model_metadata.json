@@ -1746,6 +1746,16 @@
     "releaseDate": "2026-12-04",
     "productLine": "Qwen 35B-A3B",
     "knowledgeCutoff": null,
-    "quantization": "FP8"
+    "quantization": null
+  },
+  "GPT-6.3 Astra (high)": {
+    "knowledgeCutoff": "2026-05",
+    "releaseDate": "2026-12-12",
+    "accessTier": "paid",
+    "productLine": "GPT Astra",
+    "description": {
+      "ko": "ChatGPT Plus 사용자용 모델 또는 그와 동급",
+      "en": "For ChatGPT Plus users or an equivalent model"
+    }
   }
 }
