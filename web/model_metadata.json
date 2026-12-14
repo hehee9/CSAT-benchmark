@@ -1757,5 +1757,12 @@
       "ko": "ChatGPT Plus 사용자용 모델 또는 그와 동급",
       "en": "For ChatGPT Plus users or an equivalent model"
     }
+  },
+  "DeepSeek V4.1 Flash 1214 (high)": {
+    "knowledgeCutoff": "2026-01",
+    "releaseDate": "2026-12-14",
+    "accessTier": "free",
+    "productLine": "DeepSeek Flash",
+    "quantization": "FP8 + MXFP4 (MoE)"
   }
 }

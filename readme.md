@@ -208,6 +208,7 @@
   - Mistral Small 4 (Thinking / Non-Thinking)
 
 - **DeepSeek 시리즈**
+  - DeepSeek V4.1 Flash 1214 (high)
   - DeepSeek V4.1 Flash 1017 (high)
   - DeepSeek V4.1 Flash (high)
   - DeepSeek V4 Flash Vision Exp (none / max)
