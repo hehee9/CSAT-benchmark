@@ -1764,5 +1764,9 @@
     "accessTier": "free",
     "productLine": "DeepSeek Flash",
     "quantization": "FP8 + MXFP4 (MoE)"
+  },
+  "Gemini Decision 2": {
+    "knowledgeCutoff": null,
+    "releaseDate": "2026-12-15"
   }
 }

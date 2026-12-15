@@ -153,6 +153,7 @@ The former Hard mode has been renamed Normal, and the former Normal mode has bee
 
 - **Google Gemini series**
   - Gemini 4 Argon (high / low)
+  - Gemini Decision 2
   - Gemini Decision 1
   - Gemini 3.8 Flash (high / low)
   - Gemini 3.7 Flash (high / low)
