@@ -1768,5 +1768,8 @@
   "Gemini Decision 2": {
     "knowledgeCutoff": null,
     "releaseDate": "2026-12-15"
+  },
+  "Jev 1.16": {
+    "knowledgeCutoff": null
   }
 }

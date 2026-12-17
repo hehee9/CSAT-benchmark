@@ -282,6 +282,7 @@
   - Mi:dm K 3.0 Pro
 
 - **Typesafe Jev 시리즈**
+  - Jev 1.16
   - Jev 1.14
   - Jev 1.13
 

@@ -8785,6 +8785,197 @@
       "total_tokens": 468734,
       "question_count": 26,
       "last_updated": "2026-12-16 08:20:25"
+    },
+    "Jev 1.16": {
+      "sections": {
+        "수학-확통": {
+          "input_tokens": 5828,
+          "output_tokens": 837,
+          "total_tokens": 6665,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:03"
+        },
+        "생활과윤리": {
+          "input_tokens": 11365,
+          "output_tokens": 1014,
+          "total_tokens": 12379,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:03"
+        },
+        "세계지리": {
+          "input_tokens": 27883,
+          "output_tokens": 1014,
+          "total_tokens": 28897,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:05"
+        },
+        "국어-언매": {
+          "input_tokens": 19860,
+          "output_tokens": 564,
+          "total_tokens": 20424,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:05"
+        },
+        "물리1": {
+          "input_tokens": 21844,
+          "output_tokens": 1014,
+          "total_tokens": 22858,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:04"
+        },
+        "영어-공통": {
+          "input_tokens": 20656,
+          "output_tokens": 2289,
+          "total_tokens": 22945,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:03"
+        },
+        "한국지리": {
+          "input_tokens": 28325,
+          "output_tokens": 1014,
+          "total_tokens": 29339,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:06"
+        },
+        "화학2": {
+          "input_tokens": 18636,
+          "output_tokens": 1014,
+          "total_tokens": 19650,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:04"
+        },
+        "수학-미적": {
+          "input_tokens": 8139,
+          "output_tokens": 837,
+          "total_tokens": 8976,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:04"
+        },
+        "수학-기하": {
+          "input_tokens": 11753,
+          "output_tokens": 837,
+          "total_tokens": 12590,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:04"
+        },
+        "생명2": {
+          "input_tokens": 14565,
+          "output_tokens": 1014,
+          "total_tokens": 15579,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:03"
+        },
+        "지구2": {
+          "input_tokens": 19168,
+          "output_tokens": 1014,
+          "total_tokens": 20182,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:04"
+        },
+        "동아시아사": {
+          "input_tokens": 18263,
+          "output_tokens": 1014,
+          "total_tokens": 19277,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:04"
+        },
+        "국어-화작": {
+          "input_tokens": 12567,
+          "output_tokens": 564,
+          "total_tokens": 13131,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:04"
+        },
+        "정치와법": {
+          "input_tokens": 12491,
+          "output_tokens": 1014,
+          "total_tokens": 13505,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:03"
+        },
+        "세계사": {
+          "input_tokens": 17873,
+          "output_tokens": 1014,
+          "total_tokens": 18887,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:05"
+        },
+        "물리2": {
+          "input_tokens": 26320,
+          "output_tokens": 1014,
+          "total_tokens": 27334,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:04"
+        },
+        "국어-공통": {
+          "input_tokens": 25398,
+          "output_tokens": 1728,
+          "total_tokens": 27126,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:03"
+        },
+        "생명1": {
+          "input_tokens": 15071,
+          "output_tokens": 1014,
+          "total_tokens": 16085,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:04"
+        },
+        "한국사-공통": {
+          "input_tokens": 16740,
+          "output_tokens": 1014,
+          "total_tokens": 17754,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:05"
+        },
+        "윤리와사상": {
+          "input_tokens": 10793,
+          "output_tokens": 1014,
+          "total_tokens": 11807,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:03"
+        },
+        "수학-공통": {
+          "input_tokens": 13010,
+          "output_tokens": 2607,
+          "total_tokens": 15617,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:03"
+        },
+        "지구1": {
+          "input_tokens": 23259,
+          "output_tokens": 1014,
+          "total_tokens": 24273,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:04"
+        },
+        "경제": {
+          "input_tokens": 13816,
+          "output_tokens": 1014,
+          "total_tokens": 14830,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:04"
+        },
+        "사회문화": {
+          "input_tokens": 13439,
+          "output_tokens": 1014,
+          "total_tokens": 14453,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:03"
+        },
+        "화학1": {
+          "input_tokens": 12307,
+          "output_tokens": 1014,
+          "total_tokens": 13321,
+          "question_count": 1,
+          "last_updated": "2026-12-17 21:19:03"
+        }
+      },
+      "total_input_tokens": 439369,
+      "total_output_tokens": 28515,
+      "total_tokens": 467884,
+      "question_count": 26,
+      "last_updated": "2026-12-17 21:19:06"
     }
   }
 }
