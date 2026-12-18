@@ -152,6 +152,7 @@ The former Hard mode has been renamed Normal, and the former Normal mode has bee
   - GPT-OSS 120B (high) (via Fireworks AI)
 
 - **Google Gemini series**
+  - Gemini Helium (high)
   - Gemini 4 Argon (high / low)
   - Gemini Decision 2
   - Gemini Decision 1

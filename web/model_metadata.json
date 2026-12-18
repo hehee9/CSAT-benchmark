@@ -1771,5 +1771,15 @@
   },
   "Jev 1.16": {
     "knowledgeCutoff": null
+  },
+  "Gemini Helium (high)": {
+    "knowledgeCutoff": "2026-03",
+    "releaseDate": "2026-12-19",
+    "accessTier": "paid",
+    "productLine": "Gemini Flash",
+    "description": {
+      "ko": "Google AI Plus 사용자용 모델 또는 그와 동급",
+      "en": "For Google AI Plus users or an equivalent model"
+    }
   }
 }

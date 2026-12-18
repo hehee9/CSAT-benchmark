@@ -155,6 +155,7 @@
   - GPT-OSS 120B (high) (via Fireworks AI)
 
 - **Google Gemini 시리즈**
+  - Gemini Helium (high)
   - Gemini 4 Argon (high / low)
   - Gemini Decision 2
   - Gemini Decision 1
