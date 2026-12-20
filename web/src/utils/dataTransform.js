@@ -260,7 +260,8 @@ function _createSectionScore(modelData, section) {
     maxScore: section.max_points,
     available: Boolean(entry),
     noAnswer: Boolean(entry && entry.score === 0 && Array.isArray(entry.results) &&
-      entry.results.length > 0 && !entry.results.some(_hasAnsweredQuestion))
+      entry.results.length > 0 && !entry.results.some(question =>
+        question.answer_status === 'timeout' || _hasAnsweredQuestion(question)))
   }
 }
 
@@ -719,7 +720,7 @@ export function calculateImageBasedScores(data, questionsMetadata, models, hasIm
  * @param {Object} section - 시험 섹션
  * @return {Array} 토큰 사용량 키 별칭
  */
-function _getUsageSectionAliases(section) {
+export function _getUsageSectionAliases(section) {
   return [
     section.target,
     _getLegacySectionKey(section),

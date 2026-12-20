@@ -15,6 +15,7 @@
     "examSelect": "Select exam",
     "modeSelect": "Select run mode",
     "scoreBasis": "Score basis",
+    "timeLimit": "Time limit",
     "normalized": "450-point scale",
     "raw": "Raw",
     "openMenu": "Open menu"
@@ -186,6 +187,7 @@
     "incorrect": "Incorrect",
     "refusal": "Refusal",
     "refusalShort": "C",
+    "timeout": "Timed out",
     "legend": {
       "correctHigh": "Correct (3+ pts)",
       "correctLow": "Correct (2 pts)",
@@ -279,7 +281,7 @@
       },
       "timeLimit": {
         "q": "Is there a time limit?",
-        "a": "No separate time limit was set. You can see how long each model took in the 'Detailed Analysis' tab."
+        "a": "The original runs had no time limit. Turn on “Time limit” to estimate how far each model got using its output speed and token count. Questions it couldn't finish in time count as incorrect. Models without enough timing data are hidden. See the Detailed Analysis tab for each model's estimated time."
       }
     },
     "limits": {
@@ -336,6 +338,8 @@
       "historyInquiry": "Korean History, Inquiry"
     },
     "noQuickFilterMatch": "No models match the quick filters.",
+    "noTimedSelection": "The selected models lack timing data. Select another model or turn off the time limit.",
+    "noTimedModels": "No models have enough timing data for this exam. Turn off the time limit to see results.",
     "noCostData": "No cost data available",
     "score": "Score",
     "correct": "Correct",

@@ -74,16 +74,28 @@ globalThis.window = {
 
 assert.deepEqual(
   getDashboardQueryState('?exam=csat-2026&mode=easy&scoreBasis=raw&lang=en&theme=dark&tab=cost&analysisX=tokens'),
-  { exam: 'csat-2026', mode: 'easy', scoreBasis: 'raw' }
+  { exam: 'csat-2026', mode: 'easy', scoreBasis: 'raw', timeLimit: false }
 )
 assert.deepEqual(
   getDashboardQueryState('?lang=en&theme=dark&tab=cost&analysisX=tokens'),
-  { exam: 'csat-2027', mode: 'default', scoreBasis: 'raw' }
+  { exam: 'csat-2027', mode: 'default', scoreBasis: 'raw', timeLimit: false }
 )
 assert.deepEqual(
   getDashboardQueryState('?scoreBasis=normalized'),
-  { exam: 'csat-2027', mode: 'default', scoreBasis: 'normalized' }
+  { exam: 'csat-2027', mode: 'default', scoreBasis: 'normalized', timeLimit: false }
 )
+assert.equal(getDashboardQueryState('?timeLimit=1').timeLimit, true)
+assert.equal(getDashboardQueryState('?timeLimit=true').timeLimit, false)
+
+const enabledUrl = replaceDashboardQueryState({ timeLimit: true })
+const enabled = new URL(enabledUrl)
+assert.equal(enabled.searchParams.get('timeLimit'), '1')
+assert.equal(getDashboardQueryState(enabled.search).timeLimit, true)
+
+const disabledUrl = replaceDashboardQueryState({ timeLimit: false })
+const disabled = new URL(disabledUrl)
+assert.equal(disabled.searchParams.has('timeLimit'), false)
+assert.equal(getDashboardQueryState(disabled.search).timeLimit, false)
 
 const replacedUrl = replaceDashboardQueryState({
   exam: 'csat-2026',
@@ -97,7 +109,7 @@ assert.equal(replaced.pathname, '/dashboard')
 assert.equal(replaced.hash, '#cost')
 assert.deepEqual([...replaced.searchParams.keys()], ['exam', 'mode', 'scoreBasis'])
 const roundTripped = getDashboardQueryState(new URL(replacedUrl).search)
-assert.deepEqual(roundTripped, { exam: 'csat-2026', mode: 'easy', scoreBasis: 'raw' })
+assert.deepEqual(roundTripped, { exam: 'csat-2026', mode: 'easy', scoreBasis: 'raw', timeLimit: false })
 
 globalThis.window = previousWindow
 await server.close()

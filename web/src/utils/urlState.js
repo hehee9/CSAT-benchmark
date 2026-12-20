@@ -34,7 +34,7 @@ function _getEnumValue(value, validSet, fallback) {
 /**
  * @brief 대시보드 초기 URL 상태 파싱
  * @param {string|undefined} search - 테스트용 검색 문자열
- * @return {{exam: string, mode: string, scoreBasis: string}} 공유할 상태
+ * @return {{exam: string, mode: string, scoreBasis: string, timeLimit: boolean}} 공유할 상태
  */
 export function getDashboardQueryState(search) {
   const params = _getSearchParams(search)
@@ -42,13 +42,14 @@ export function getDashboardQueryState(search) {
   return {
     exam: params.get('exam') || DEFAULT_EXAM,
     mode: _getEnumValue(params.get('mode'), VALID_MODES, DEFAULT_MODE),
-    scoreBasis: _getEnumValue(params.get('scoreBasis'), VALID_SCORE_BASES, DEFAULT_SCORE_BASIS)
+    scoreBasis: _getEnumValue(params.get('scoreBasis'), VALID_SCORE_BASES, DEFAULT_SCORE_BASIS),
+    timeLimit: params.get('timeLimit') === '1'
   }
 }
 
 /**
  * @brief 대시보드 공유 상태를 현재 URL에 저장
- * @param {{exam?: string, mode?: string, scoreBasis?: string}} state - 저장할 공유 상태
+ * @param {{exam?: string, mode?: string, scoreBasis?: string, timeLimit?: boolean}} state - 저장할 공유 상태
  * @return {string|null} 반영된 URL 또는 브라우저가 없으면 null
  */
 export function replaceDashboardQueryState(state) {
@@ -65,6 +66,8 @@ export function replaceDashboardQueryState(state) {
   Object.entries(values).forEach(([key, value]) => {
     url.searchParams.set(key, value)
   })
+
+  if (state.timeLimit) url.searchParams.set('timeLimit', '1')
 
   window.history.replaceState({}, '', url)
   return url.toString()

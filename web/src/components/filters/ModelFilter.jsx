@@ -80,6 +80,7 @@ export default function ModelFilter({ selected, onChange, hoveredModel, onModelH
 
   /** @brief 개발사 목록 (모델 수 내림차순 정렬) */
   const sortedVendors = useMemo(() => getSortedVendors(groupedModels), [groupedModels])
+  const allSelected = models.every(model => selected.includes(model))
 
   /** @brief 등록 모델 전체 기준 제품군별 최신 모델 */
   const latestVersionModelNames = useMemo(() => getLatestVersionModelNames(modelMetadata), [modelMetadata])
@@ -145,7 +146,8 @@ export default function ModelFilter({ selected, onChange, hoveredModel, onModelH
 
   /** @brief 전체 선택/해제 */
   function handleSelectAll() {
-    onChange(selected.length === models.length ? [] : [...models])
+    const hidden = selected.filter(model => !models.includes(model))
+    onChange(allSelected ? hidden : [...hidden, ...models])
   }
 
   /** @brief indeterminate 상태 동기화 */
@@ -255,9 +257,10 @@ export default function ModelFilter({ selected, onChange, hoveredModel, onModelH
         <h3 className="font-semibold text-gray-700 dark:text-gray-300">{t('sidebar.modelFilter')}</h3>
         <button
           onClick={handleSelectAll}
+          disabled={models.length === 0}
           className="text-xs text-blue-500 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
         >
-          {selected.length === models.length ? t('sidebar.deselectAll') : t('sidebar.selectAll')}
+          {allSelected ? t('sidebar.deselectAll') : t('sidebar.selectAll')}
         </button>
       </div>
 

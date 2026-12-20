@@ -35,6 +35,7 @@ import { applyQuickFilters } from '@/utils/modelFilters'
  * @brief 탭 정의
  */
 const TAB_KEYS = ['overview', 'subjects', 'compare', 'cost', 'trend']
+const MAX_COMPARE_MODELS = 5
 
 /**
  * @brief 결과 준비 중 화면에 표시할 과목별 문제 공개 시각
@@ -131,13 +132,13 @@ function _translateSubject(name, t) {
 }
 
 /**
- * @brief 빠른 필터 결과가 비었을 때 표시하는 안내 카드
+ * @brief 필터 결과가 비었을 때 표시하는 안내 카드
  * @param {Object} props - { message }
  */
-function _QuickFilterEmptyState({ message }) {
+function _FilterEmptyState({ message }) {
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-      <p className="text-gray-500 dark:text-gray-400 text-center py-8">{message}</p>
+      <p role="status" className="text-gray-600 dark:text-gray-300 text-center break-keep text-balance py-8">{message}</p>
     </div>
   )
 }
@@ -152,13 +153,17 @@ function Dashboard({
   onExamChange,
   onBenchmarkModeChange,
   scoreBasis = SCORE_BASIS.RAW,
-  onScoreBasisChange
+  onScoreBasisChange,
+  onTimeLimitChange
 }) {
   const { t } = useTranslation()
-  const { data, tokenUsage, modelMetadata, modelPerformance, questionsMetadata, loading, error, models, dataMode, exam, committedExam } = useData()
+  const {
+    data, tokenUsage, models, timeLimit, rawData, rawModels, modelMetadata, modelPerformance,
+    questionsMetadata, loading, error, dataMode, exam, committedExam
+  } = useData()
   const sidebar = useSidebar()
-  const subjectFilterGroups = useMemo(() => getSubjectFilterGroups(exam, data), [exam, data])
-  const isPreparation = committedExam?.status === 'preparation' && data.length === 0
+  const subjectFilterGroups = useMemo(() => getSubjectFilterGroups(exam, rawData), [exam, rawData])
+  const isPreparation = committedExam?.status === 'preparation' && rawData.length === 0
 
   const [filters, setFilters] = useState({
     subjects: INITIAL_UI_STATE.subjects,
@@ -172,6 +177,7 @@ function Dashboard({
   const [selectedSubject, setSelectedSubject] = useState(INITIAL_UI_STATE.selectedSubject)
   const [selectedSection, setSelectedSection] = useState(INITIAL_UI_STATE.selectedSection)
   const [compareModels, setCompareModels] = useState([])
+  const [timedCompareModels, setTimedCompareModels] = useState(null)
   /** @brief 빠른 필터 상태 (모델 선택 배열과 별개로 선택 결과에만 적용) */
   const [quickFilters, setQuickFilters] = useState({ freeOnly: false, latestOnly: false })
   const [hoveredModel, setHoveredModel] = useState(null)
@@ -187,18 +193,18 @@ function Dashboard({
   const headerTimeoutRef = useRef(null)
   const originalHeaderRef = useRef(null)
   const selectionKey = `${requestedExam.id}:${benchmarkMode}`
-  const selectionBoundaryRef = useRef({ key: selectionKey, data, pending: false })
+  const selectionBoundaryRef = useRef({ key: selectionKey, data: rawData, pending: false })
 
   useEffect(() => {
     const selectionBoundary = selectionBoundaryRef.current
     if (selectionBoundary.key !== selectionKey) {
-      selectionBoundaryRef.current = { key: selectionKey, data, pending: true }
+      selectionBoundaryRef.current = { key: selectionKey, data: rawData, pending: true }
       return
     }
-    if (selectionBoundary.pending && selectionBoundary.data !== data) {
-      selectionBoundaryRef.current = { key: selectionKey, data, pending: false }
+    if (selectionBoundary.pending && selectionBoundary.data !== rawData) {
+      selectionBoundaryRef.current = { key: selectionKey, data: rawData, pending: false }
     }
-  }, [selectionKey, data])
+  }, [selectionKey, rawData])
 
   const _areArraysEqual = useCallback((a = [], b = []) => {
     if (a.length !== b.length) return false
@@ -267,25 +273,26 @@ function Dashboard({
    * - 비교 탭 선택 모델도 새 모드에 있는 모델만 유지
    */
   useEffect(() => {
-    if (loading || (defaultSelectionReady.key === selectionKey && defaultSelectionReady.data === data)) return
+    if (loading || (defaultSelectionReady.key === selectionKey && defaultSelectionReady.data === rawData)) return
     if (dataMode !== benchmarkMode) return
     const selectionBoundary = selectionBoundaryRef.current
-    if (selectionBoundary.pending && selectionBoundary.data === data) return
+    if (selectionBoundary.pending && selectionBoundary.data === rawData) return
 
-    if (!data?.length || !models?.length) {
-      // 새 데이터셋의 선택 모델 상태를 외부 데이터 로드 결과와 동기화한다.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+    // 새 데이터셋의 선택 모델 상태를 외부 데이터 로드 결과와 동기화한다.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTimedCompareModels(null)
+    if (!rawData.length || !rawModels.length) {
       setFilters(prev => ({ ...prev, models: [] }))
       setCompareModels([])
       // 시험·모드 조합마다 모델 기본 선택을 한 번만 계산한다.
-      setDefaultSelectionReady({ key: selectionKey, data })
-      selectionBoundaryRef.current = { key: selectionKey, data, pending: false }
+      setDefaultSelectionReady({ key: selectionKey, data: rawData })
+      selectionBoundaryRef.current = { key: selectionKey, data: rawData, pending: false }
       return
     }
 
-    const allScores = calculateAllModelScores(data, models, [], { exam, scoreBasis })
-    const defaultModels = getDefaultSelectedModels(models, allScores)
-    const availableModels = new Set(models)
+    const allScores = calculateAllModelScores(rawData, rawModels, [], { exam, scoreBasis })
+    const defaultModels = getDefaultSelectedModels(rawModels, allScores)
+    const availableModels = new Set(rawModels)
 
     // 새 시험에서 사용할 기본 모델 목록을 필터 상태에 반영한다.
     setFilters(prev => {
@@ -302,9 +309,9 @@ function Dashboard({
       }
     })
     setCompareModels(prev => prev.filter(model => availableModels.has(model)))
-    setDefaultSelectionReady({ key: selectionKey, data })
-    selectionBoundaryRef.current = { key: selectionKey, data, pending: false }
-  }, [loading, data, models, dataMode, benchmarkMode, exam, scoreBasis, defaultSelectionReady, isModelSelectionTouched, selectionKey])
+    setDefaultSelectionReady({ key: selectionKey, data: rawData })
+    selectionBoundaryRef.current = { key: selectionKey, data: rawData, pending: false }
+  }, [loading, rawData, rawModels, dataMode, benchmarkMode, exam, scoreBasis, defaultSelectionReady, isModelSelectionTouched, selectionKey])
 
   // 필터 및 정렬 적용
   const filteredScores = useMemo(() => {
@@ -350,6 +357,8 @@ function Dashboard({
   }, [overallScores, filters, quickFilters, modelMetadata])
 
   const isQuickFilterActive = quickFilters.freeOnly || quickFilters.latestOnly
+  const timeLimitEmpty = timeLimit && (models.length === 0 ||
+    (filters.models.length > 0 && !filters.models.some(model => models.includes(model))))
 
   // 보기 모드에 따른 점수 차트 데이터
   const scoreChartData = useMemo(() => {
@@ -407,10 +416,18 @@ function Dashboard({
     return transformToHeatmapData(data, selectedSubject, selectedSection)
   }, [data, selectedSubject, selectedSection])
 
-  /** @brief 비교 탭 표시 모델 (선택 상태 유지, 빠른 필터 조건만 적용) */
+  // 시간 제한으로 숨긴 모델이 있으면 원래 비교 목록을 보존하고 별도로 최대 5개를 선택한다.
+  const separateComparison = timeLimit && (
+    timedCompareModels !== null || compareModels.some(model => !models.includes(model))
+  )
+  const handleCompareChange = separateComparison ? setTimedCompareModels : setCompareModels
+  const eligibleCompareModels = useMemo(() => (
+    separateComparison ? timedCompareModels ?? compareModels.filter(model => models.includes(model)) : compareModels
+  ), [separateComparison, timedCompareModels, compareModels, models])
+
   const visibleCompareModels = useMemo(() => {
-    return applyQuickFilters(compareModels, quickFilters, modelMetadata)
-  }, [compareModels, quickFilters, modelMetadata])
+    return applyQuickFilters(eligibleCompareModels, quickFilters, modelMetadata)
+  }, [eligibleCompareModels, quickFilters, modelMetadata])
 
   // 레이더 차트 데이터
   const radarData = useMemo(() => {
@@ -596,7 +613,7 @@ function Dashboard({
 
     el.addEventListener('wheel', handler, { passive: false })
     return () => el.removeEventListener('wheel', handler)
-  }, [virtualSubjects, selectedSubject, handleSubjectChange, activeTab])
+  }, [virtualSubjects, selectedSubject, handleSubjectChange, activeTab, timeLimitEmpty])
 
   // 섹션 드롭다운 휠 스크롤 이벤트 등록
   useEffect(() => {
@@ -622,19 +639,20 @@ function Dashboard({
 
     el.addEventListener('wheel', handler, { passive: false })
     return () => el.removeEventListener('wheel', handler)
-  }, [availableSections, selectedSection, activeTab])
+  }, [availableSections, selectedSection, activeTab, timeLimitEmpty])
 
   /**
-   * @brief 현재 시험·실행 모드·점수 기준을 공유 가능한 URL에 반영
+   * @brief 현재 시험, 실행 모드, 점수 기준과 시간 제한을 공유 URL에 반영
    */
   useEffect(() => {
     if (loading || dataMode !== benchmarkMode || committedExam?.id !== requestedExam.id) return
     replaceDashboardQueryState({
       exam: requestedExam.id,
       mode: benchmarkMode,
-      scoreBasis
+      scoreBasis,
+      timeLimit
     })
-  }, [loading, dataMode, benchmarkMode, requestedExam, committedExam, scoreBasis])
+  }, [loading, dataMode, benchmarkMode, requestedExam, committedExam, scoreBasis, timeLimit])
 
   if (loading && !committedExam) {
     return (
@@ -667,7 +685,7 @@ function Dashboard({
         className="min-h-screen bg-gray-100 dark:bg-gray-900 flex flex-col"
         data-benchmark-mode={benchmarkMode}
         data-exam-id={requestedExam.id}
-        data-dashboard-ready={!loading && !error && defaultSelectionReady.key === selectionKey && defaultSelectionReady.data === data ? 'true' : 'false'}
+        data-dashboard-ready={!loading && !error && defaultSelectionReady.key === selectionKey && defaultSelectionReady.data === rawData ? 'true' : 'false'}
     >
       {/* PC 헤더 호버 트리거 영역 (스크롤 시에만 활성화) */}
       {scrolledPastHeader && (
@@ -728,9 +746,9 @@ function Dashboard({
             }
           }}
         >
-          {/* 탭 네비게이션과 점수 기준 선택 */}
+          {/* 탭 네비게이션과 채점 옵션 */}
           <div className="flex flex-wrap items-center justify-end md:justify-between gap-3 mb-6">
-            <div className="desktop-tabs hidden md:flex gap-2">
+            <div className="desktop-tabs hidden md:flex flex-wrap gap-2">
               {TAB_KEYS.map(tabKey => (
                 <button
                   key={tabKey}
@@ -745,11 +763,28 @@ function Dashboard({
                 </button>
               ))}
             </div>
-            <ScoreBasisControl
-              scoreBasis={scoreBasis}
-              onScoreBasisChange={handleScoreBasisChange}
-              t={t}
-            />
+            <div className="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1 md:gap-x-5">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={timeLimit}
+                onClick={() => {
+                  setHoveredModel(null)
+                  onTimeLimitChange(!timeLimit)
+                }}
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg text-xs font-medium text-gray-700 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-gray-200 dark:hover:text-white md:min-h-10 md:text-sm"
+              >
+                <span aria-hidden="true" className={`flex h-5 w-9 items-center rounded-full p-0.5 motion-safe:transition-colors ${timeLimit ? 'bg-blue-500' : 'bg-gray-500'}`}>
+                  <span className={`size-4 rounded-full bg-white motion-safe:transition-transform ${timeLimit ? 'translate-x-4' : ''}`} />
+                </span>
+                {t('header.timeLimit')}
+              </button>
+              <ScoreBasisControl
+                scoreBasis={scoreBasis}
+                onScoreBasisChange={handleScoreBasisChange}
+                t={t}
+              />
+            </div>
           </div>
 
           {/* 콘텐츠 영역 */}
@@ -771,11 +806,13 @@ function Dashboard({
                   </dl>
                 </div>
               </div>
+            ) : timeLimitEmpty ? (
+              <_FilterEmptyState message={t(models.length ? 'common.noTimedSelection' : 'common.noTimedModels')} />
             ) : (
               <>
                 {/* 종합 대시보드 탭 */}
                 {activeTab === 'overview' && isQuickFilterActive && filteredScores.length === 0 && (
-                  <_QuickFilterEmptyState message={t('common.noQuickFilterMatch')} />
+                  <_FilterEmptyState message={t('common.noQuickFilterMatch')} />
                 )}
                 {activeTab === 'overview' && !(isQuickFilterActive && filteredScores.length === 0) && (
                   <>
@@ -887,7 +924,7 @@ function Dashboard({
                   const sortedVendors = getSortedVendors(groupedCompareModels)
 
                   if (isQuickFilterActive && sortedModels.length === 0) {
-                    return <_QuickFilterEmptyState message={t('common.noQuickFilterMatch')} />
+                    return <_FilterEmptyState message={t('common.noQuickFilterMatch')} />
                   }
 
                   return (
@@ -901,9 +938,9 @@ function Dashboard({
                         <div className="md:hidden">
                           <ModelSelectDropdown
                             models={sortedModels}
-                            selected={compareModels}
-                            onChange={setCompareModels}
-                            maxSelect={5}
+                            selected={eligibleCompareModels}
+                            onChange={handleCompareChange}
+                            maxSelect={MAX_COMPARE_MODELS}
                           />
                         </div>
 
@@ -931,7 +968,7 @@ function Dashboard({
                                 {/* 모델 목록 */}
                                 <div className="flex flex-wrap gap-2 ml-5">
                                   {vendorModels.map(model => {
-                                    const isSelected = compareModels.includes(model)
+                                    const isSelected = eligibleCompareModels.includes(model)
                                     const isFiltered = filters.models.length === 0 ||
                                                        filters.models.includes(model)
                                     return (
@@ -952,10 +989,10 @@ function Dashboard({
                                           className="hidden"
                                           checked={isSelected}
                                           onChange={(e) => {
-                                            if (e.target.checked && compareModels.length < 5) {
-                                              setCompareModels([...compareModels, model])
+                                            if (e.target.checked && eligibleCompareModels.length < MAX_COMPARE_MODELS) {
+                                              handleCompareChange([...eligibleCompareModels, model])
                                             } else if (!e.target.checked) {
-                                              setCompareModels(compareModels.filter(m => m !== model))
+                                              handleCompareChange(eligibleCompareModels.filter(m => m !== model))
                                             }
                                           }}
                                         />
@@ -969,23 +1006,29 @@ function Dashboard({
                           })}
                         </div>
                       </div>
-                      <ModelCompareChart
-                        data={radarData}
-                        selectedModels={visibleCompareModels}
-                        allScores={overallScores}
-                        title={t(scoreBasis === SCORE_BASIS.RAW ? 'charts.modelCompareRaw' : 'charts.modelCompare')}
-                        height={450}
-                        scoreBasis={scoreBasis}
-                        hoveredModel={hoveredModel}
-                        onModelHover={setHoveredModel}
-                      />
+                      {timedCompareModels === null && compareModels.length > 0 && eligibleCompareModels.length === 0 ? (
+                        <p role="status" className="py-8 text-center text-balance break-keep text-gray-600 dark:text-gray-300">
+                          {t('common.noTimedSelection')}
+                        </p>
+                      ) : (
+                        <ModelCompareChart
+                          data={radarData}
+                          selectedModels={visibleCompareModels}
+                          allScores={overallScores}
+                          title={t(scoreBasis === SCORE_BASIS.RAW ? 'charts.modelCompareRaw' : 'charts.modelCompare')}
+                          height={450}
+                          scoreBasis={scoreBasis}
+                          hoveredModel={hoveredModel}
+                          onModelHover={setHoveredModel}
+                        />
+                      )}
                     </div>
                   )
                 })()}
 
                 {/* 상세 분석 탭 */}
                 {activeTab === 'cost' && isQuickFilterActive && filteredScores.length === 0 && (
-                  <_QuickFilterEmptyState message={t('common.noQuickFilterMatch')} />
+                  <_FilterEmptyState message={t('common.noQuickFilterMatch')} />
                 )}
                 {activeTab === 'cost' && !(isQuickFilterActive && filteredScores.length === 0) && (
                   <>
@@ -1070,6 +1113,7 @@ export default function App() {
   const [selectedExamId, setSelectedExamId] = useState(queryState.exam)
   const [benchmarkMode, setBenchmarkMode] = useState(queryState.mode)
   const [scoreBasis, setScoreBasis] = useState(queryState.scoreBasis)
+  const [timeLimit, setTimeLimit] = useState(queryState.timeLimit)
 
   useEffect(() => {
     let cancelled = false
@@ -1124,7 +1168,7 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <DataProvider exam={exam} mode={activeMode}>
+      <DataProvider exam={exam} mode={activeMode} timeLimit={timeLimit}>
         <Dashboard
           exam={exam}
           exams={catalog.exams}
@@ -1133,6 +1177,7 @@ export default function App() {
           onBenchmarkModeChange={handleModeChange}
           scoreBasis={scoreBasis}
           onScoreBasisChange={setScoreBasis}
+          onTimeLimitChange={setTimeLimit}
         />
       </DataProvider>
     </ThemeProvider>

@@ -67,6 +67,16 @@ function _isRefusalCell(cell) {
   return cell?.answerStatus === 'refusal' || cell?.extractedAnswer === -2
 }
 
+/** @description 정오표와 범례에 쓰는 시간 초과 표시 */
+function _TimeoutMark() {
+  return (
+    <svg viewBox="0 0 16 16" className="size-4 text-amber-950 dark:text-amber-50" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+      <circle cx="8" cy="8" r="6" />
+      <path d="M8 4.5V8l2.5 1.5" />
+    </svg>
+  )
+}
+
 /**
  * @brief 정답 선지 표시 문자열 생성
  * @param {number|number[]|null} correctAnswer - 공식 정답 또는 복수 정답
@@ -188,6 +198,8 @@ export default function QuestionHeatmap({ data, models, title, subjectName, mode
     ? { height: EXPORT_ROW_HEIGHT, display: 'flex', alignItems: 'center' }
     : null
   const exportCenterStyle = isExporting ? { justifyContent: 'center' } : null
+  const timeoutColor = darkMode ? '#854d0e' : '#fde68a'
+  const hasTimeout = questions.some(q => models.some(model => data[q][model]?.answerStatus === 'timeout'))
 
   return (
     <div ref={ref} className="w-full">
@@ -272,14 +284,17 @@ export default function QuestionHeatmap({ data, models, title, subjectName, mode
                 </div>
                 {questions.map(q => {
                   const cell = data[q]?.[model]
+                  const isTimeout = cell?.answerStatus === 'timeout'
                   const isRefusal = _isRefusalCell(cell)
-                  const bgColor = isRefusal
+                  const bgColor = isTimeout
+                    ? timeoutColor
+                    : isRefusal
                     ? (darkMode ? '#581c87' : '#d8b4fe')
                     : getHeatmapColor(cell?.isCorrect, cell?.points, darkMode)
                   const cellTitle = cell?.isCorrect === undefined
                     ? `${formatModelDisplayName(model)} - ${t('heatmap.question')} ${q}: ${t('common.noData')}`
-                    : isRefusal
-                    ? `${formatModelDisplayName(model)} - ${t('heatmap.question')} ${q}: ${t('heatmap.refusal')} (${cell.points}${t('common.points')}) - ${t('heatmap.answer')}: ${_formatCorrectAnswer(cell.correctAnswer)}`
+                    : isRefusal || isTimeout
+                    ? `${formatModelDisplayName(model)} - ${t('heatmap.question')} ${q}: ${t(isTimeout ? 'heatmap.timeout' : 'heatmap.refusal')} (${cell.points}${t('common.points')}) - ${t('heatmap.answer')}: ${_formatCorrectAnswer(cell.correctAnswer)}`
                     : cell?.isCorrect
                     ? `${formatModelDisplayName(model)} - ${t('heatmap.question')} ${q}: ${t('heatmap.correct')} (${cell.points}${t('common.points')}) - ${t('heatmap.yourAnswer')}: ${cell.extractedAnswer}`
                     : `${formatModelDisplayName(model)} - ${t('heatmap.question')} ${q}: ${t('heatmap.incorrect')} (${cell.points}${t('common.points')}) - ${t('heatmap.yourAnswer')}: ${cell.extractedAnswer}, ${t('heatmap.answer')}: ${_formatCorrectAnswer(cell.correctAnswer)}`
@@ -291,7 +306,9 @@ export default function QuestionHeatmap({ data, models, title, subjectName, mode
                       data-heatmap-col="question"
                       title={cellTitle}
                     >
-                      {showAnswerNumbers ? (
+                      {isTimeout ? (
+                        <span role="img" aria-label={cellTitle}><_TimeoutMark /></span>
+                      ) : showAnswerNumbers ? (
                         // 답 번호 모드: 숫자 표시
                         <span className={`export-role-value font-bold text-xs ${darkMode ? 'text-gray-100' : 'text-gray-800'}`}>
                           {_formatAnswer(cell, t)}
@@ -385,6 +402,12 @@ export default function QuestionHeatmap({ data, models, title, subjectName, mode
           <div className="w-4 h-4 rounded" style={{ backgroundColor: darkMode ? '#581c87' : '#d8b4fe' }} />
           <span>{t('heatmap.legend.refusal')}</span>
         </div>
+        {hasTimeout && (
+          <div className="flex items-center gap-1">
+            <div className="rounded" style={{ backgroundColor: timeoutColor }}><_TimeoutMark /></div>
+            <span>{t('heatmap.timeout')}</span>
+          </div>
+        )}
         <div className="flex items-center gap-1">
           <div className="w-4 h-4 rounded" style={{ backgroundColor: darkMode ? '#374151' : '#f0f0f0' }} />
           <span>{t('common.noData')}</span>

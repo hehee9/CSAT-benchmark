@@ -5,7 +5,8 @@
  * @brief 전역 시험 데이터 상태 관리를 위한 Context 및 Hook
  */
 
-import { createContext, useContext, useState, useEffect } from 'react'
+import { createContext, useContext, useState, useEffect, useMemo } from 'react'
+import { applyTimeLimit } from '@/utils/timeLimit'
 import {
   loadExamData,
   loadModelMetadata,
@@ -26,9 +27,9 @@ function _getCompletedResults(results) {
 
 /**
  * @brief 데이터 제공자 컴포넌트
- * @param {Object} props - { children, exam, mode }
+ * @param {Object} props - { children, exam, mode, timeLimit }
  */
-export function DataProvider({ children, exam, mode = 'default' }) {
+export function DataProvider({ children, exam, mode = 'default', timeLimit = false }) {
   const [data, setData] = useState([])
   const [tokenUsage, setTokenUsage] = useState({})
   const [modelMetadata, setModelMetadata] = useState({})
@@ -84,9 +85,17 @@ export function DataProvider({ children, exam, mode = 'default' }) {
   const displayedExam = committedExam || exam
   const displayedMode = dataMode || mode
 
+  // 시험 전환 중에는 화면에 남아 있는 결과와 같은 시험의 시간표를 사용한다.
+  const displayedResults = useMemo(() => {
+    if (!timeLimit || !committedExam) return { data, tokenUsage, models }
+    return applyTimeLimit({ data, tokenUsage, models, modelPerformance, exam: committedExam })
+  }, [timeLimit, committedExam, data, tokenUsage, models, modelPerformance])
+
   const value = {
-    data,
-    tokenUsage,
+    ...displayedResults,
+    timeLimit,
+    rawData: data,
+    rawModels: models,
     modelMetadata,
     modelPerformance,
     questionsMetadata,
@@ -94,7 +103,6 @@ export function DataProvider({ children, exam, mode = 'default' }) {
     error,
     subjects,
     sections,
-    models,
     dataMode,
     committedExam,
     exam: displayedExam,
