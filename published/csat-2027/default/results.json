@@ -242481,7 +242481,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "국어-언매",
@@ -242594,7 +242598,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "국어-화작",
@@ -242707,7 +242715,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "수학-공통",
@@ -242919,7 +242931,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "수학-기하",
@@ -243005,7 +243021,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "수학-미적",
@@ -243091,7 +243111,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "수학-확통",
@@ -243177,7 +243201,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "영어",
@@ -243596,7 +243624,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "경제",
@@ -243790,7 +243822,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "동아시아사",
@@ -243984,7 +244020,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "물리1",
@@ -244178,7 +244218,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "물리2",
@@ -244372,7 +244416,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "사회문화",
@@ -244566,7 +244614,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "생명1",
@@ -244760,7 +244812,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "생명2",
@@ -244954,7 +245010,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "생활과윤리",
@@ -245148,7 +245208,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "세계사",
@@ -245342,7 +245406,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "세계지리",
@@ -245536,7 +245604,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "윤리와사상",
@@ -245730,7 +245802,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "정치와법",
@@ -245924,7 +246000,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "지구1",
@@ -246118,7 +246198,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "지구2",
@@ -246312,7 +246396,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "한국지리",
@@ -246506,7 +246594,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "화학1",
@@ -246700,7 +246792,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "화학2",
@@ -246894,7 +246990,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "한국사",
@@ -247088,7 +247188,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 4.0,
+      "output": 20.0
+    }
   },
   {
     "sheet_name": "국어-공통",
@@ -247408,7 +247512,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "국어-언매",
@@ -247521,7 +247629,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "국어-화작",
@@ -247634,7 +247746,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "수학-공통",
@@ -247846,7 +247962,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "수학-기하",
@@ -247932,7 +248052,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "수학-미적",
@@ -248018,7 +248142,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "수학-확통",
@@ -248104,7 +248232,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "영어",
@@ -248523,7 +248655,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "경제",
@@ -248717,7 +248853,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "동아시아사",
@@ -248911,7 +249051,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "물리1",
@@ -249105,7 +249249,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "물리2",
@@ -249299,7 +249447,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "사회문화",
@@ -249493,7 +249645,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "생명1",
@@ -249687,7 +249843,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "생명2",
@@ -249881,7 +250041,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "생활과윤리",
@@ -250075,7 +250239,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "세계사",
@@ -250269,7 +250437,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "세계지리",
@@ -250463,7 +250635,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "윤리와사상",
@@ -250657,7 +250833,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "정치와법",
@@ -250851,7 +251031,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "지구1",
@@ -251045,7 +251229,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "지구2",
@@ -251239,7 +251427,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "한국지리",
@@ -251433,7 +251625,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "화학1",
@@ -251627,7 +251823,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "화학2",
@@ -251821,7 +252021,11 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   },
   {
     "sheet_name": "한국사",
@@ -252015,6 +252219,10 @@
         "answer_status": "answered",
         "provider_stop_reason": "end_turn"
       }
-    ]
+    ],
+    "price": {
+      "input": 2.0,
+      "output": 10.0
+    }
   }
 ]
