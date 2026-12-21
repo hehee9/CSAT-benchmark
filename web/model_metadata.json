@@ -1395,7 +1395,7 @@
     "accessTier": "not_applicable"
   },
   "Claude Opus 5.5 (high)": {
-    "knowledgeCutoff": null,
+    "knowledgeCutoff": "2026-06",
     "releaseDate": "2026-09-22",
     "accessTier": "paid",
     "productLine": "Claude Opus",
@@ -1405,7 +1405,7 @@
     }
   },
   "Claude Opus 5.5 (low)": {
-    "knowledgeCutoff": null,
+    "knowledgeCutoff": "2026-06",
     "releaseDate": "2026-09-22",
     "accessTier": "paid",
     "productLine": "Claude Opus",
@@ -1417,10 +1417,15 @@
   "Claude Opus 5.6 (high)": {
     "releaseDate": "2026-12-21",
     "productLine": "Claude Opus",
-    "knowledgeCutoff": null
+    "knowledgeCutoff": "2026-10",
+    "accessTier": "paid",
+    "description": {
+      "ko": "Claude Pro 사용자용 모델 또는 그와 동급",
+      "en": "For Claude Pro users or an equivalent model"
+    }
   },
   "Claude Sonnet 5.5 (high)": {
-    "knowledgeCutoff": null,
+    "knowledgeCutoff": "2026-06",
     "releaseDate": "2026-09-28",
     "accessTier": "free",
     "productLine": "Claude Sonnet",
@@ -1432,10 +1437,15 @@
   "Claude Sonnet 5.6 (high)": {
     "releaseDate": "2026-12-21",
     "productLine": "Claude Sonnet",
-    "knowledgeCutoff": null
+    "knowledgeCutoff": "2026-10",
+    "accessTier": "free",
+    "description": {
+      "ko": "Claude 무료 사용자용 모델 또는 그와 동급",
+      "en": "For Claude Free users or an equivalent model"
+    }
   },
   "Claude Sonnet 5.5": {
-    "knowledgeCutoff": null,
+    "knowledgeCutoff": "2026-06",
     "releaseDate": "2026-09-28",
     "accessTier": "free",
     "productLine": "Claude Sonnet",
@@ -1445,7 +1455,7 @@
     }
   },
   "Claude Haiku 5.5 (high)": {
-    "knowledgeCutoff": null,
+    "knowledgeCutoff": "2026-06",
     "releaseDate": "2026-10-07",
     "accessTier": "free",
     "productLine": "Claude Haiku",
@@ -1455,7 +1465,7 @@
     }
   },
   "Claude Haiku 5.5": {
-    "knowledgeCutoff": null,
+    "knowledgeCutoff": "2026-06",
     "releaseDate": "2026-10-07",
     "accessTier": "free",
     "productLine": "Claude Haiku",
@@ -1465,9 +1475,14 @@
     }
   },
   "Claude Fable 5.2": {
-    "knowledgeCutoff": null,
+    "knowledgeCutoff": "2026-06",
     "releaseDate": "2026-11-09",
-    "productLine": "Claude Fable"
+    "productLine": "Claude Fable",
+    "accessTier": "paid",
+    "description": {
+      "ko": "Claude Max 사용자용 모델 또는 그와 동급",
+      "en": "For Claude Max users or an equivalent model"
+    }
   },
   "Gemini 4 Hydrogen": {
     "knowledgeCutoff": null,
@@ -1547,7 +1562,7 @@
     }
   },
   "Claude Fable 5.2 (high)": {
-    "knowledgeCutoff": null,
+    "knowledgeCutoff": "2026-06",
     "releaseDate": "2026-11-09",
     "accessTier": "paid",
     "productLine": "Claude Fable",
