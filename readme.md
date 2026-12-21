@@ -181,6 +181,8 @@
   - Gemma 4 E2B (high)
 
 - **Anthropic Claude 시리즈**
+  - Claude Opus 5.6 (high)
+  - Claude Sonnet 5.6 (high)
   - Claude Fable 5.1 (high)
   - Claude Fable 5 (high)
   - Claude Opus 5 (high / none)

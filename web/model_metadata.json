@@ -1414,6 +1414,11 @@
       "en": "For Claude Pro users or an equivalent model"
     }
   },
+  "Claude Opus 5.6 (high)": {
+    "releaseDate": "2026-12-21",
+    "productLine": "Claude Opus",
+    "knowledgeCutoff": null
+  },
   "Claude Sonnet 5.5 (high)": {
     "knowledgeCutoff": null,
     "releaseDate": "2026-09-28",
@@ -1423,6 +1428,11 @@
       "ko": "Claude 무료 사용자용 모델 또는 그와 동급",
       "en": "For Claude Free users or an equivalent model"
     }
+  },
+  "Claude Sonnet 5.6 (high)": {
+    "releaseDate": "2026-12-21",
+    "productLine": "Claude Sonnet",
+    "knowledgeCutoff": null
   },
   "Claude Sonnet 5.5": {
     "knowledgeCutoff": null,
